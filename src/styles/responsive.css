@@ -1,0 +1,696 @@
+/* ============================ RESPONSIVE ============================ */
+
+@media (max-width: 1440px) {
+  .sim-layout {
+    grid-template-columns: 272px minmax(0, 1fr) 288px;
+  }
+  .control-rail {
+    padding: 14px;
+  }
+  .telemetry-card {
+    padding: 12px 13px;
+  }
+  .vram-pct {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .main {
+    padding: 24px 22px 0;
+  }
+  .topbar-inner {
+    padding: 0 22px;
+    gap: 16px;
+  }
+  .tabs {
+    margin-left: 2px;
+  }
+  .engine-status {
+    display: none;
+  }
+  .scenario-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .sim-layout {
+    grid-template-columns: 260px minmax(0, 1fr) 280px;
+    gap: 12px;
+  }
+  .stage-chips .spec-chip:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 1170px) {
+  .sim-layout {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+  .telemetry {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .telemetry-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .telemetry-card .vram-gauge {
+    margin: 4px auto 8px;
+  }
+  .model-summary {
+    display: flex;
+  }
+  .gauge-legend {
+    flex: 1;
+  }
+  .scenario-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .scenario-grid > .range-field:last-child {
+    grid-column: 1 / -1;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .delta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .topbar-inner {
+    height: 58px;
+    gap: 12px;
+  }
+  .tabs {
+    height: 58px;
+  }
+  .brand-text small {
+    display: none;
+  }
+  .brand-text b {
+    font-size: 13px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .tab {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .tab::after {
+    left: 10px;
+    right: 10px;
+  }
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+  .control-rail {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0 20px;
+  }
+  .control-rail .panel-head {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  .control-rail .gpu-switch {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    padding-bottom: 14px;
+  }
+  .control-rail .rail-section {
+    border-top: 1px solid var(--line-soft);
+  }
+  .control-rail .rail-section:nth-of-type(1) {
+    border-top: 0;
+  }
+  .control-rail .rail-section:nth-of-type(2) {
+    border-top: 1px solid var(--line-soft);
+  }
+  .control-rail .rail-status,
+  .control-rail .rail-note,
+  .control-rail .ghost-btn {
+    grid-column: 1;
+  }
+  .control-rail .rail-note {
+    align-self: start;
+  }
+  .control-rail .ghost-btn {
+    align-self: start;
+    width: 100%;
+  }
+  .control-rail .rail-grid {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .control-rail .rail-status {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    margin-top: 14px;
+  }
+  .control-rail .rail-note {
+    grid-column: 1 / -1;
+  }
+  .stage-col {
+    min-width: 0;
+  }
+  .pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pipe-arrow {
+    display: none;
+  }
+  .scenario-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .scenario-grid > .range-field:last-child {
+    grid-column: auto;
+  }
+  .scenario-selects {
+    grid-column: span 1;
+  }
+  .mem-grid {
+    grid-template-columns: 1fr;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .path-grid {
+    grid-template-columns: 1fr;
+  }
+  .path-card {
+    align-items: center;
+  }
+  .path-stats {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+  }
+  .path-stats small {
+    display: none;
+  }
+  .path-copy span {
+    max-width: 65ch;
+  }
+  .race-canvas {
+    height: 320px;
+  }
+  .compare-layout {
+    grid-template-columns: 1fr;
+  }
+  .verdict-panel {
+    min-height: auto;
+  }
+  .verdict-panel .primary-btn {
+    margin-top: 2px;
+  }
+  .transfer-split {
+    grid-template-columns: 1fr;
+  }
+  .quant-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 9px 16px 0;
+    gap: 0;
+  }
+  .brand {
+    padding-bottom: 9px;
+  }
+  .topbar-right {
+    padding-bottom: 9px;
+  }
+  .tabs {
+    order: 3;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    height: 42px;
+    padding: 0 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    padding: 0 11px;
+    font-size: 10.5px;
+  }
+  .tab::after {
+    left: 11px;
+    right: 11px;
+    bottom: 0;
+  }
+  .main {
+    padding: 18px 15px 0;
+  }
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .page-head h1 {
+    font-size: 26px;
+  }
+  .page-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sim-layout,
+  .stats-strip,
+  .delta-grid,
+  .scenario-grid {
+    gap: 8px;
+  }
+  .control-rail {
+    display: block;
+  }
+  .control-rail .rail-section:nth-of-type(1) {
+    border-top: 1px solid var(--line-soft);
+  }
+  .control-rail .rail-status {
+    margin-top: 0;
+  }
+  .control-rail .gpu-switch {
+    padding-bottom: 0;
+  }
+  .control-rail .rail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scenario-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .scenario-selects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .scenario-head {
+    margin-bottom: 10px;
+  }
+  .stats-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .telemetry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .telemetry-card {
+    display: block;
+  }
+  .telemetry .vram-gauge {
+    margin: 2px auto 8px;
+  }
+  .die-canvas {
+    height: 330px;
+  }
+  .stage-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stage-chips {
+    justify-content: flex-start;
+  }
+  .stage-chips .spec-chip:nth-child(2) {
+    display: inline-block;
+  }
+  .inspect-strip {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .inspect-stat {
+    display: none;
+  }
+  .run-bar {
+    gap: 8px;
+  }
+  .token-counter {
+    margin-left: 0;
+  }
+  .pipeline-grid {
+    gap: 5px;
+  }
+  .compare-pair {
+    grid-template-columns: 1fr;
+  }
+  .scenario-compare-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .scenario-gain {
+    text-align: left;
+  }
+  .race-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .race-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .race-result-times {
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+  }
+  .race-summary {
+    gap: 7px;
+  }
+  .matrix-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    padding: 7px 6px;
+  }
+  .matrix-cell small {
+    display: none;
+  }
+  .mem-card {
+    padding: 14px;
+  }
+  .formula-list > div {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  .quant-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spec-row {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-head h1 {
+    font-size: 23px;
+  }
+  .brand-text small {
+    display: none;
+  }
+  .gpu-chip em {
+    display: none;
+  }
+  .stats-strip {
+    grid-template-columns: 1fr;
+  }
+  .stat p {
+    min-height: 0;
+  }
+  .stage {
+    padding: 12px;
+  }
+  .stage-title h2 {
+    font-size: 12.5px;
+  }
+  .stage-chips {
+    gap: 4px;
+  }
+  .spec-chip {
+    font-size: 7px;
+  }
+  .die-canvas {
+    height: 300px;
+  }
+  .canvas-hint {
+    display: none;
+  }
+  .die-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .inspect-buttons {
+    display: none;
+  }
+  .inspect-copy p {
+    font-size: 8.5px;
+  }
+  .run-btn {
+    flex: 1;
+  }
+  .phase-steps {
+    order: 3;
+    width: 100%;
+  }
+  .token-counter {
+    margin-left: auto;
+  }
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+  .pipe-step {
+    padding: 7px 8px;
+  }
+  .pipe-body span {
+    font-size: 8px;
+  }
+  .telemetry {
+    gap: 8px;
+  }
+  .vram-gauge {
+    width: 148px !important;
+    height: 148px !important;
+  }
+  .vram-gauge svg {
+    width: 148px !important;
+    height: 148px !important;
+  }
+  .scenario {
+    padding: 12px;
+  }
+  .scenario-selects {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scenario-selects .select-field:last-child {
+    grid-column: 1 / -1;
+  }
+  .delta-grid {
+    grid-template-columns: 1fr;
+  }
+  .delta-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .delta-card .eyebrow {
+    grid-column: 1;
+  }
+  .delta-number {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 18px;
+  }
+  .delta-line {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+  }
+  .delta-sub {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+  .race-canvas {
+    height: 300px;
+  }
+  .race-summary {
+    grid-template-columns: 1fr;
+  }
+  .race-result {
+    flex-wrap: wrap;
+  }
+  .race-result-times {
+    flex-direction: row;
+    margin-left: 36px;
+    width: 100%;
+    text-align: left;
+  }
+  .path-card {
+    flex-wrap: wrap;
+  }
+  .path-stats {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 40px;
+  }
+  .path-copy {
+    flex: 1 1 180px;
+  }
+  .metric-bar-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+    padding: 8px 0;
+  }
+  .metric-bar-label {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .metric-bar-label small {
+    font-size: 6.5px;
+  }
+  .mem-usage-row {
+    gap: 10px;
+  }
+  .mem-big {
+    font-size: 19px;
+  }
+  .hbm-chip {
+    height: 50px;
+  }
+  .seg-legend {
+    grid-template-columns: 1fr;
+  }
+  .formula-list > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .formula-list b {
+    grid-row: auto;
+  }
+  .formula-list span {
+    grid-column: 1;
+  }
+  .quant-grid {
+    grid-template-columns: 1fr;
+  }
+  .quant-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+  }
+  .quant-top {
+    grid-column: 1 / -1;
+  }
+  .quant-weight {
+    grid-row: 2;
+  }
+  .quant-fits {
+    grid-column: 2;
+    grid-row: 2;
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+    align-self: center;
+    justify-content: flex-end;
+  }
+  .matrix-row {
+    grid-template-columns: 0.9fr 1fr 1fr;
+    font-size: 8px;
+  }
+  .matrix-cell {
+    font-size: 7.5px;
+    gap: 3px;
+  }
+  .matrix-cell small {
+    display: none;
+  }
+  .spec-row {
+    font-size: 7.5px;
+  }
+  .spec-row b {
+    font-size: 7.5px;
+  }
+  .spec-row.spec-head {
+    font-size: 6.5px;
+  }
+  .race-head h3 {
+    font-size: 11.5px;
+  }
+  .payload-chip {
+    font-size: 7px;
+  }
+  .race-gpu-time {
+    font-size: 18px;
+  }
+  .note-panel {
+    padding: 10px 12px;
+  }
+  .topbar-right .gpu-chip {
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+  .brand-text b {
+    font-size: 12px;
+  }
+  .tabs {
+    height: 40px;
+  }
+  .tab {
+    font-size: 9.5px;
+    gap: 5px;
+  }
+  .tab .tab-index {
+    font-size: 7px;
+  }
+  .main {
+    padding: 14px 12px 0;
+  }
+  .control-rail {
+    padding: 12px;
+  }
+  .telemetry-card {
+    padding: 12px;
+  }
+  .scenario-compare {
+    padding: 13px;
+  }
+  .scenario-time {
+    font-size: 20px;
+  }
+  .run-note {
+    font-size: 7.5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .gpu-option-sub {
+    display: none;
+  }
+  .gpu-option {
+    padding: 8px;
+  }
+  .gpu-option-spec {
+    font-size: 7.5px;
+  }
+  .precision-picker button b {
+    font-size: 8.5px;
+  }
+  .precision-picker button small {
+    font-size: 6px;
+  }
+  .die-canvas {
+    height: 280px;
+  }
+  .run-btn {
+    font-size: 9.5px;
+    padding: 7px 9px;
+  }
+  .phase-step {
+    font-size: 6.5px;
+    padding: 3px 5px;
+  }
+  .stage-chips .spec-chip:nth-child(3) {
+    display: none;
+  }
+  .race-result-times {
+    margin-left: 0;
+  }
+}
