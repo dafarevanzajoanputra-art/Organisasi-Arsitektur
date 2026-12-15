@@ -9,9 +9,10 @@ import { clamp } from './format.js'
 //   2. decode   : tiap langkah membaca ulang seluruh bobot dari HBM
 //                 (memory-bound), KV cache tumbuh seiring konteks.
 //
-// KV cache memakai heuristik MHA ~0.0185 MB per token per miliar parameter.
-// Angka kalibrasi mendekati model 70B tanpa GQA. Semua nilai dibulatkan untuk
-// visualisasi, bukan prediksi presisi.
+// KV cache memakai heuristik ~0.0185 MB per token per miliar parameter.
+// Rumus asli: 2 x layer x kv_head x head_dim x byte. Contoh Llama-2-70B (GQA, 8 kv head,
+// FP16) ~0,33 MB/token, sedangkan MHA penuh ~2,6 MB/token. Heuristik ini (70B -> ~1,3 MB/token)
+// berada di antaranya sebagai pendekatan kasar. Semua nilai bukan prediksi presisi.
 // ---------------------------------------------------------------------------
 
 export function getPrecision(key) {

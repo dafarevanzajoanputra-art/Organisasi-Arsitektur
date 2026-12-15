@@ -325,8 +325,8 @@ export default function MemoryView({ params, onParam, results, gpuKey, onGpu }) 
         </div>
         <div className="quant-caption">
           <ArrowUpRight size={13} />
-          Presisi lebih rendah memangkas bobot secara linear. Compute Tensor Core juga berubah: FP8 ≈ 2× FP16, INT8
-          ≈ 4× FP16 (peak dense).
+          Presisi lebih rendah memangkas bobot secara linear. Compute Tensor Core juga berubah: FP8 dan INT8 ≈ 2× FP16 (peak dense).
+          INT4 hanya menghemat memori: Hopper tidak punya Tensor Core INT4, jadi bobot di-dequantize dan dihitung di FP16.
         </div>
       </div>
     </div>

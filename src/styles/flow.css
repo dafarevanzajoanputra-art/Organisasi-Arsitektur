@@ -1,0 +1,44 @@
+.flow-panel { padding: 16px; }
+.flow-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.flow-ctrl { display: flex; gap: 6px; }
+.flow-ctrl button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text-soft); font: inherit; font-size: 13px; cursor: pointer; }
+.flow-ctrl button:hover { border-color: var(--h200); color: var(--text); }
+.flow-ctrl .is-main { background: rgba(94, 234, 212, 0.12); border-color: rgba(94, 234, 212, 0.4); color: var(--h200); }
+.flow-svg { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+.flow-svg text { font-family: var(--sans); text-anchor: middle; }
+.flow-board { fill: #07131a; }
+.flow-tag { fill: var(--dim); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-anchor: start !important; }
+.flow-lbl { fill: #fff; font-size: 14px; font-weight: 600; }
+.flow-lbl.big { font-size: 17px; font-weight: 700; }
+.flow-lbl.sm { font-size: 12px; }
+.flow-sub { fill: var(--muted); font-size: 11px; }
+.flow-sub.amber { fill: var(--amber); }
+.flow-sub.lime { fill: #bef264; font-size: 12px; }
+.flow-lane { fill: none; stroke: var(--amber); stroke-width: 8; opacity: 0.25; transition: opacity 0.25s; }
+.flow-lane.is-hot { opacity: 0.7; }
+.flow-pkg { fill: #0a1117; stroke-width: 2; }
+.flow-die { fill: #0e151c; stroke: #2a3947; }
+.flow-nvl { fill: #111c27; stroke: #2a3947; }
+.flow-blk rect { stroke-width: 1.5; transition: filter 0.25s, stroke-width 0.25s; opacity: 0.85; }
+.flow-blk.is-hot rect { stroke-width: 3; filter: brightness(1.45); opacity: 1; }
+.flow-blk.is-off { opacity: 0.25; }
+.flow-sms rect { fill: #243816; stroke: #3d5a1a; transition: fill 0.25s; }
+.flow-sms.is-hot rect { fill: #3a5a1c; stroke: #bef264; }
+.flow-sms.is-calc rect { animation: flowPulse 0.7s ease-in-out infinite alternate; }
+.flow-sms.is-calc rect:nth-child(3n) { animation-delay: 0.2s; }
+.flow-sms.is-calc rect:nth-child(3n + 1) { animation-delay: 0.4s; }
+@keyframes flowPulse { from { fill: #3a5a1c; } to { fill: #a3e635; } }
+.flow-dot { stroke: rgba(0, 0, 0, 0.55); filter: drop-shadow(0 0 4px currentColor); }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.flow-steps button { width: 30px; height: 30px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--mono); font-size: 12px; cursor: pointer; }
+.flow-steps button.is-on { background: var(--h200); border-color: var(--h200); color: #04110f; font-weight: 700; }
+.flow-info { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: 14px; }
+.flow-copy h3 { margin: 6px 0 4px; font-size: 17px; }
+.flow-copy p { margin: 0; color: var(--text-soft); line-height: 1.55; font-size: 14px; }
+.flow-tele { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+.flow-tele small { color: var(--muted); font-size: 12px; }
+.flow-tele b { font-family: var(--mono); font-size: 22px; }
+.flow-tele em { color: var(--dim); font-size: 12px; font-style: normal; }
+.flow-note { color: var(--dim); font-size: 12.5px; line-height: 1.55; margin: 12px 2px 0; }
+@media (max-width: 760px) { .flow-info { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .flow-sms.is-calc rect { animation: none; fill: #a3e635; } }

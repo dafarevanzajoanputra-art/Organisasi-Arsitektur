@@ -1,10 +1,11 @@
 import React from 'react'
 
 const TABS = [
-  ['simulator', 'Simulator', '01'],
-  ['memory', 'Memori', '02'],
-  ['transfer', 'Transfer', '03'],
-  ['compare', 'Bandingkan', '04']
+  ['flow', 'Alur Data', '01'],
+  ['simulator', 'Simulator', '02'],
+  ['memory', 'Memori', '03'],
+  ['transfer', 'Transfer', '04'],
+  ['compare', 'Bandingkan', '05']
 ]
 
 function BrandMark() {

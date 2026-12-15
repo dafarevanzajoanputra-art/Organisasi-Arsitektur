@@ -9,9 +9,10 @@ Bukan benchmark fisik dan bukan pengukuran hardware. Semua angka adalah estimasi
 - **Simulator** — pilih H100/H200, atur ukuran model, presisi, batch, konteks, token output, dan efisiensi. Jalankan satu siklus inferensi dan lihat aliran data pada diagram die: HBM → L2 → SM → output. Fase load, prefill, dan decode punya pola partikel yang berbeda.
 - **Memori** — breakdown VRAM (bobot, KV cache, aktivasi, overhead), kapasitas HBM, kurva kebutuhan VRAM terhadap panjang konteks, matriks model × presisi, dan rekomendasi kuantisasi.
 - **Transfer** — balapan animasi HBM → SM, host RAM → VRAM, dan GPU → GPU lewat NVLink. Dilengkapi hasil per jalur, kurva batch scaling, dan biaya transfer per token.
+- **Alur Data** — simulasi satu siklus dari RAM, CPU, PCIe, HBM, L2, SM, Tensor Core, lalu kembali ke CPU. Waktu tiap tahap ikut skenario aktif.
 - **Bandingkan** — rasio bandwidth, kapasitas, compute, dan hasil skenario aktif; tabel spesifikasi referensi; panduan memilih GPU.
 
-Semua parameter dibagi antar-tab. Tab dapat di-deep-link lewat hash: `#simulator`, `#memory`, `#transfer`, `#compare`.
+Semua parameter dibagi antar-tab. Tab dapat di-deep-link lewat hash: `#flow`, `#simulator`, `#memory`, `#transfer`, `#compare`.
 
 ## Menjalankan
 
@@ -34,7 +35,8 @@ npm run preview
 ## Model perhitungan
 
 - Bobot model = jumlah parameter × byte per parameter (FP16/FP8 = 2/1 B, INT8 = 1 B, INT4 = 0,5 B).
-- KV cache memakai heuristik `0,0185 MB/token/miliar parameter`, dikalikan panjang konteks dan batch.
+- KV cache memakai heuristik kasar `0,0185 MB/token/miliar parameter`, dikalikan panjang konteks dan batch. Nilai nyata bergantung arsitektur (`2 × layer × kv_head × head_dim × byte`); model dengan GQA jauh lebih kecil.
+- Compute memakai angka **dense**. INT8 = 1.979 TOPS (3.958 adalah angka dengan sparsity). INT4 dihitung sebagai weight-only: hemat memori, tetapi komputasi tetap di FP16 karena Hopper tidak punya Tensor Core INT4.
 - Prefill dianggap **compute-bound**; decode dianggap **memory-bound**. Throughput adalah nilai minimum dari batas compute dan batas bandwidth.
 - Waktu transfer = payload ÷ bandwidth efektif. Efisiensi HBM default 80%; NVLink 900 GB/s dihitung bidirectional (≈450 GB/s per arah).
 - Durasi animasi sengaja dinormalisasi (load 1,8 dtk; prefill 1,5 dtk; decode 3,2 dtk) agar tiap fase terlihat. Waktu sebenarnya ada di panel telemetri.

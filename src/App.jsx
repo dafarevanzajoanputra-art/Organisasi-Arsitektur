@@ -4,10 +4,11 @@ import SimulatorView from './components/SimulatorView.jsx'
 import MemoryView from './components/MemoryView.jsx'
 import TransferView from './components/TransferView.jsx'
 import CompareView from './components/CompareView.jsx'
+import FlowView from './components/FlowView.jsx'
 import { DEFAULT_PARAMS } from './data/gpus.js'
 import { analyzeBoth } from './lib/simulate.js'
 
-const TABS = ['simulator', 'memory', 'transfer', 'compare']
+const TABS = ['flow', 'simulator', 'memory', 'transfer', 'compare']
 
 function readTab() {
   const key = window.location.hash.slice(1)
@@ -44,6 +45,9 @@ export default function App() {
     <div className="app">
       <TopBar tab={tab} onTab={goTab} gpu={results[gpuKey].gpu} />
       <main className="main">
+        {tab === 'flow' && (
+          <FlowView gpuKey={gpuKey} onGpu={setGpuKey} params={params} onParam={setParam} results={results} />
+        )}
         {tab === 'simulator' && (
           <SimulatorView
             gpuKey={gpuKey}

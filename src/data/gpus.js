@@ -16,7 +16,7 @@ export const GPUS = {
     smCount: 132,
     fp16Tflops: 989,
     fp8Tflops: 1979,
-    int8Tops: 3958,
+    int8Tops: 1979,
     tdp: 700,
     nvlinkGBps: 900,
     pcieGBps: 64,
@@ -39,7 +39,7 @@ export const GPUS = {
     smCount: 132,
     fp16Tflops: 989,
     fp8Tflops: 1979,
-    int8Tops: 3958,
+    int8Tops: 1979,
     tdp: 700,
     nvlinkGBps: 900,
     pcieGBps: 64,
@@ -55,7 +55,7 @@ export const PRECISIONS = [
   { key: 'FP16', label: 'FP16', sub: 'BF16 · 2 B', bytes: 2, tflopsKey: 'fp16Tflops' },
   { key: 'FP8', label: 'FP8', sub: 'E4M3 · 1 B', bytes: 1, tflopsKey: 'fp8Tflops' },
   { key: 'INT8', label: 'INT8', sub: '1 B', bytes: 1, tflopsKey: 'int8Tops' },
-  { key: 'INT4', label: 'INT4', sub: '0.5 B', bytes: 0.5, tflopsKey: 'int8Tops' }
+  { key: 'INT4', label: 'INT4', sub: 'weight-only · 0.5 B', bytes: 0.5, tflopsKey: 'fp16Tflops' }
 ]
 
 export const MODEL_PRESETS = [7, 13, 34, 70, 120]

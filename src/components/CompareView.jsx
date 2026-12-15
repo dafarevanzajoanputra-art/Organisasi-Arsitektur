@@ -9,7 +9,7 @@ const SPEC_ROWS = [
   ['Tipe memori', (g) => g.memoryType, 'memory'],
   ['Bandwidth', (g) => `${g.bandwidthTBps} TB/s`, 'memory'],
   ['Bus memori', (g) => `${g.busBits}-bit`, 'memory'],
-  ['Tumpukan HBM', (g) => `${g.stacks} × ${g.stackGB} GB`, 'memory'],
+  ['Tumpukan HBM', (g) => `${g.stacks} × ${g.stackGB} GB${g.stacks * g.stackGB !== g.memoryGB ? ` (${g.memoryGB} usable)` : ''}`, 'memory'],
   ['L2 cache', (g) => `${g.l2MB} MB`, 'same'],
   ['Streaming Multiprocessor', (g) => `${g.smCount} SM`, 'same'],
   ['FP16 / BF16 (dense)', (g) => `${g.fp16Tflops.toLocaleString('en-US')} TFLOPS`, 'same'],
